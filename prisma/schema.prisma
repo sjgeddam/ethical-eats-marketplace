@@ -34,7 +34,10 @@ model Farm {
   certifications String[]
   latitude       Float
   longitude      Float
+  city           String?
+  websiteUrl     String?
   address        String?
+  productTypes   String[]
   products       Product[]
   createdAt      DateTime  @default(now())
 }
