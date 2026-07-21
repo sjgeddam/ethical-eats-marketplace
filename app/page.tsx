@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma";
+import Link from "next/link";
 
 export default async function Home() {
   const farms = await prisma.farm.findMany({
@@ -14,7 +15,11 @@ export default async function Home() {
       <div className="grid gap-6">
         {farms.map((farm) => (
           <div key={farm.id} className="border rounded-lg p-6 bg-white shadow-sm">
-            <h2 className="text-xl font-semibold text-stone-800">{farm.name}</h2>
+            <Link href={`/farms/${farm.id}`}>
+              <h2 className="text-xl font-semibold text-stone-800 hover:text-green-700 hover:underline">
+                {farm.name}
+              </h2>
+            </Link>
             <p className="text-stone-600 mt-1">{farm.description}</p>
             <div className="flex gap-2 mt-2">
               {farm.certifications.map((cert) => (
